@@ -2,11 +2,16 @@
 name = "ashare-hots"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
 description = "多平台 A 股热门股票榜单聚合：综合排名、各平台 TOP 与失效自检"
 license = "MIT"
 readme = "README.md"
+repository = "https://github.com/fireinrain/ashare-hots-rs"
+homepage = "https://github.com/fireinrain/ashare-hots-rs"
+documentation = "https://docs.rs/ashare-hots"
 keywords = ["a-share", "stock", "ranking", "hot-list", "sdk"]
 categories = ["api-bindings", "command-line-utilities"]
+exclude = [".idea/", ".gitignore"]
 
 [lib]
 name = "ashare_hots"

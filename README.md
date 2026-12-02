@@ -74,8 +74,8 @@ ashare-hots --check
 ### 从源码构建
 
 ```bash
-git clone https://github.com/fireinrain/ashare-hots.git
-cd ashare-hots
+git clone https://github.com/fireinrain/ashare-hots-rs.git
+cd ashare-hots-rs
 cargo build --release
 ./target/release/ashare-hots --check
 ```
