@@ -1,0 +1,26 @@
+[package]
+name = "ashare-hots"
+version = "0.1.0"
+edition = "2024"
+description = "多平台 A 股热门股票榜单聚合：综合排名、各平台 TOP 与失效自检"
+license = "MIT"
+readme = "README.md"
+keywords = ["a-share", "stock", "ranking", "hot-list", "sdk"]
+categories = ["api-bindings", "command-line-utilities"]
+
+[lib]
+name = "ashare_hots"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ashare-hots"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive"] }
+encoding_rs = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+ureq = { version = "3", features = ["json", "gzip"] }
