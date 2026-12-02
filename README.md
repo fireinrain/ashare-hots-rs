@@ -299,6 +299,25 @@ let client = HotRankClient::builder()
 | `aggregator_error` | 探活失败原因 |
 | `healthy()` | 所有启用平台正常且聚合页可达时为 `true` |
 
+### 错误类型
+
+所有可失败接口返回 `ashare_hots::Result<T>`，错误类型 `Error` 与 Python 版异常一一对应：
+
+| 变体 | 触发场景 | 消息格式 |
+| --- | --- | --- |
+| `Transport` | 请求失败、解码失败、探活失败 | 已是完整消息，如 `请求失败：timeout` |
+| `InvalidJson` | 响应在三种编码下均非合法 JSON；或 CLI 序列化 JSON 失败 | `响应不是合法的 JSON` |
+| `ConfigNotFound` | 显式指定的配置文件不存在 | `配置文件不存在：<路径>` |
+| `ConfigNotObject` | 配置文件根节点不是对象 | `配置文件根节点必须是对象：<路径>` |
+| `ConfigJson` | 配置文件不是合法 JSON | `配置文件解析失败：<原因>` |
+| `Io` | 读取配置文件失败 | `配置文件读取失败：<原因>` |
+| `UnknownPlatform` | 平台 key 不在支持集合内 | `未知平台 key：<key>` |
+| `InvalidArgument` | 参数非法，如 `top_n = 0` | 具体原因 |
+| `Parse` | 载荷结构不符合预期 | `解析失败：<原因>` |
+
+`Transport` 携带完整消息、不再二次加前缀，因此 `error.to_string()` 可直接作为日志与
+`fail: <原因>` 的展示文本，与 Python 版 `str(TransportError)` 输出一致。
+
 ## 数据源配置
 
 `HotRankClient` 默认读取**工作目录**下的 `sources.json`；文件不存在时回落内置默认。
@@ -448,7 +467,7 @@ if !report.healthy() {
 | 配置缺失 | 显式路径缺失抛错 | `Error::ConfigNotFound` |
 | 编码兼容 | utf-8 → gbk → gb18030 | utf-8 → gbk → gb18030 |
 | JSON 输出 | `orjson` 缩进 2 | `serde_json` 缩进 2 |
-| 测试 | 70 个用例 | 49 个用例，基于真实报文 |
+| 测试 | 70 个用例 | 50 个用例，基于真实报文 |
 
 ## 已知限制
 

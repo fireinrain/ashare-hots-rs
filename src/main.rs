@@ -12,10 +12,6 @@ use ashare_hots::config::platform_meta;
 use ashare_hots::error::{Error, Result};
 use ashare_hots::models::{HealthReport, HotRankSnapshot, PlatformResult, PlatformStatus};
 
-/// Chinese status descriptions used by the plain text output.
-const STATUS_ZH_DISABLED: &str = "已禁用";
-const STATUS_ZH_EMPTY: &str = "解析为空";
-
 /// Multi-platform A-share hot ranking aggregator.
 #[derive(Debug, Parser)]
 #[command(
@@ -98,8 +94,8 @@ fn run(cli: &Cli) -> Result<u8> {
 /// Return the Chinese description of a platform status.
 fn status_reason(result: &PlatformResult) -> String {
     match result.status {
-        PlatformStatus::Disabled => STATUS_ZH_DISABLED.to_owned(),
-        PlatformStatus::Empty => STATUS_ZH_EMPTY.to_owned(),
+        PlatformStatus::Disabled => "已禁用".to_owned(),
+        PlatformStatus::Empty => "解析为空".to_owned(),
         _ => result.status_text(),
     }
 }

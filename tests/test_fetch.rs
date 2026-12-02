@@ -38,6 +38,14 @@ fn decode_payload_rejects_garbage() {
 }
 
 #[test]
+fn transport_error_message_is_not_double_prefixed() {
+    use ashare_hots::Error;
+
+    let error = Error::Transport("请求失败：timeout".to_owned());
+    assert_eq!(error.to_string(), "请求失败：timeout");
+}
+
+#[test]
 fn fixtures_round_trip_through_decode() {
     let payloads = raw_payloads();
     for key in PlatformKey::ALL {

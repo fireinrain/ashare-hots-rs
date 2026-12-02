@@ -4,7 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use serde_json::{Map, Value};
+use serde_json::Value;
 
 use crate::error::{Error, Result};
 use crate::models::PlatformKey;
@@ -341,18 +341,4 @@ fn absolute_path(path: &Path) -> String {
         Ok(resolved) => resolved.display().to_string(),
         Err(_) => path.display().to_string(),
     }
-}
-
-/// Helper exposing the defaults as a JSON object, used by the CLI docs.
-///
-/// # Returns
-///
-/// JSON object containing the default endpoint of every platform.
-pub fn default_urls_payload() -> Value {
-    Value::Object(
-        DEFAULT_URLS
-            .iter()
-            .map(|(key, url)| (key.to_string(), Value::from(*url)))
-            .collect::<Map<String, Value>>(),
-    )
 }

@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use crate::config::{PLATFORMS, platform_meta};
+use crate::config::platform_meta;
 use crate::error::{Error, Result};
 use crate::models::{AggregateStock, HotStock, PlatformKey};
 
@@ -281,6 +281,3 @@ pub fn aggregate(
     }
     Ok(aggregated)
 }
-
-/// Number of platforms defined by the crate, exposed for validation helpers.
-pub const PLATFORM_COUNT: usize = PLATFORMS.len();

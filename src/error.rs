@@ -14,7 +14,10 @@ use thiserror::Error;
 #[derive(Debug, Error)]
 pub enum Error {
     /// A remote resource could not be requested, decoded or probed.
-    #[error("请求失败：{0}")]
+    ///
+    /// The payload carries the complete message already, mirroring the
+    /// upstream `TransportError(msg)` whose `str()` is the message verbatim.
+    #[error("{0}")]
     Transport(String),
 
     /// The response body was not valid JSON under any supported encoding.
