@@ -7,7 +7,6 @@ description = "多平台 A 股热门股票榜单聚合：综合排名、各平�
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/fireinrain/ashare-hots-rs"
-homepage = "https://github.com/fireinrain/ashare-hots-rs"
 documentation = "https://docs.rs/ashare-hots"
 keywords = ["a-share", "stock", "ranking", "hot-list", "sdk"]
 categories = ["api-bindings", "command-line-utilities"]
